@@ -207,6 +207,15 @@ COMMON_IDO_FLAGS: Flags = [
     Checkbox("pass", "-v"),
 ]
 
+# Variants running the original IRIX binaries under qemu-irix ship the full
+# toolchain, so they can also target the older IRIX 4 (ECOFF) code generators.
+# -Xcpluscomm is a flag rather than part of the command line because the IRIX 4
+# front end (accom) rejects it; use -Wp,-+ instead when targeting IRIX 4.
+COMMON_IDO_QEMU_FLAGS: Flags = COMMON_IDO_FLAGS + [
+    Checkbox("irix4", "-irix4"),
+    Checkbox("xcpluscomm", "-Xcpluscomm"),
+]
+
 COMMON_DIFF_FLAGS: Flags = [
     FlagSet(
         id="diff_algorithm",

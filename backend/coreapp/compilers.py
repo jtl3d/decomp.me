@@ -22,6 +22,7 @@ from coreapp.flags import (
     COMMON_GCC_SATURN_FLAGS,
     COMMON_GHS_FLAGS,
     COMMON_IDO_FLAGS,
+    COMMON_IDO_QEMU_FLAGS,
     COMMON_MSVC_FLAGS,
     COMMON_MWCC_NDS_ARM9_FLAGS,
     COMMON_MWCC_PS2_FLAGS,
@@ -190,6 +191,11 @@ class IDOCompiler(Compiler):
     type: ClassVar[CompilerType] = CompilerType.IDO
     flags: ClassVar[Flags] = COMMON_IDO_FLAGS
     library_include_flag: str = "-I"
+
+
+@dataclass(frozen=True)
+class IDOQemuCompiler(IDOCompiler):
+    flags: ClassVar[Flags] = COMMON_IDO_QEMU_FLAGS
 
 
 @dataclass(frozen=True)
@@ -908,10 +914,10 @@ IDO53 = IDOCompiler(
     cc='USR_LIB="${COMPILER_DIR}" "${COMPILER_DIR}/cc" -c -Xcpluscomm -G0 -non_shared -Wab,-r4300_mul -woff 649,838,712 -32 ${COMPILER_FLAGS} -o "${OUTPUT}" "${INPUT}"',
 )
 
-SSB_IDO53 = IDOCompiler(
-    id="ssb_ido5.3",
+IDO53_QEMU = IDOQemuCompiler(
+    id="ido5.3-qemu",
     platform=N64,
-    cc='"${COMPILER_DIR}"/usr/bin/qemu-irix -silent -L "${COMPILER_DIR}" "${COMPILER_DIR}/usr/bin/cc" -irix4 -I "{COMPILER_DIR}"/usr/include -G 0 -EB -32 -c ${COMPILER_FLAGS} -o "${OUTPUT}" "${INPUT}"'
+    cc='"${COMPILER_DIR}"/usr/bin/qemu-irix -silent -L "${COMPILER_DIR}" "${COMPILER_DIR}/usr/bin/cc" -c -G0 -non_shared -woff 649,838,712 -32 ${COMPILER_FLAGS} -o "${OUTPUT}" "${INPUT}"',
 )
 
 IDO53_CXX = IDOCompiler(
@@ -927,10 +933,10 @@ IDO71 = IDOCompiler(
     cc='USR_LIB="${COMPILER_DIR}" "${COMPILER_DIR}/cc" -c -Xcpluscomm -G0 -non_shared -Wab,-r4300_mul -woff 649,838,712 -32 ${COMPILER_FLAGS} -o "${OUTPUT}" "${INPUT}"',
 )
 
-SSB_IDO71 = IDOCompiler(
-    id="ssb_ido7.1",
+IDO71_QEMU = IDOQemuCompiler(
+    id="ido7.1-qemu",
     platform=N64,
-    cc='"${COMPILER_DIR}"/usr/bin/qemu-irix -silent -L "${COMPILER_DIR}" "${COMPILER_DIR}/usr/bin/cc" -irix4 -I "{COMPILER_DIR}"/usr/include -G 0 -EB -32 -c ${COMPILER_FLAGS} -o "${OUTPUT}" "${INPUT}"'
+    cc='"${COMPILER_DIR}"/usr/bin/qemu-irix -silent -L "${COMPILER_DIR}" "${COMPILER_DIR}/usr/bin/cc" -c -G0 -non_shared -woff 649,838,712 -32 ${COMPILER_FLAGS} -o "${OUTPUT}" "${INPUT}"',
 )
 
 IDO71_CXX = IDOCompiler(
@@ -1847,11 +1853,11 @@ _all_compilers: list[Compiler] = [
     IDO41,
     IDO52,
     IDO53,
-    SSB_IDO53,
+    IDO53_QEMU,
     IDO53_CXX,
     IDO60,
     IDO71,
-    SSB_IDO71,
+    IDO71_QEMU,
     IDO71_CXX,
     MIPS_PRO_744,
     GCC272KMC,
